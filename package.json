@@ -1,0 +1,29 @@
+{
+  "name": "@donatofaith/devguard-cli",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan": "node src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "bin": {
+    "devguard": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "description": "Local secret scanning CLI with redacted findings",
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "@types/node": "^22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
