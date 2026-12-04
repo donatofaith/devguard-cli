@@ -7,6 +7,7 @@ An experimental local secret scanner for developers. No source code is uploaded 
 Requires Node.js 22.18 or newer. Clone this repository, then run:
 
 ```sh
+npm install
 npm run scan -- .
 npm test
 ````
