@@ -15,3 +15,11 @@ jobs:
       - run: npm run build
       - run: npm pack --dry-run
       - run: node dist/cli.js --help
+      - name: Verify installed package
+        run: |
+          npm pack
+          archive=$(find . -maxdepth 1 -name '*.tgz' -print -quit)
+          npm install --prefix "$RUNNER_TEMP/devguard-smoke" "$PWD/${archive#./}"
+          "$RUNNER_TEMP/devguard-smoke/node_modules/.bin/devguard" --help
+          printf 'ordinary text\n' > "$RUNNER_TEMP/devguard-clean.txt"
+          "$RUNNER_TEMP/devguard-smoke/node_modules/.bin/devguard" "$RUNNER_TEMP/devguard-clean.txt"
