@@ -1,0 +1,20 @@
+{
+  "name": "@donatofaith/devguard-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan": "node src/cli.ts"
+  },
+  "bin": {
+    "devguard": "src/cli.ts"
+  },
+  "files": [
+    "src"
+  ]
+}
