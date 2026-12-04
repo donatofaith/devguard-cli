@@ -9,12 +9,19 @@
   },
   "scripts": {
     "test": "node --test",
-    "scan": "node src/cli.ts"
+    "scan": "node src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
   },
   "bin": {
-    "devguard": "src/cli.ts"
+    "devguard": "dist/cli.js"
   },
   "files": [
-    "src"
-  ]
+    "dist"
+  ],
+  "description": "Local secret scanning CLI with redacted findings",
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "@types/node": "^22.0.0"
+  }
 }
